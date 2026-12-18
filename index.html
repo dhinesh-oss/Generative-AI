@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16"><meta name="description" content="SANA AI — your personal intelligent assistant.">
+  <title>SANA AI — Intelligent Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-theme="dark">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark"><span>✦</span></div><div><div class="brand-name">SANA<span>AI</span></div><div class="brand-caption">INTELLIGENCE, REIMAGINED</div></div></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active"><span>◈</span> AI Assistant <span class="live-dot"></span></button>
+      <div class="history-head"><span class="side-label">RECENT CHATS</span><button id="clearHistory" class="icon-button tiny" title="Clear chat history">⌫</button></div>
+      <div id="historyList" class="history-list"><div class="empty-history">Your conversations will appear here.</div></div>
+      <div class="sidebar-bottom">
+        <div class="profile-card"><div class="avatar">S</div><div class="profile-copy"><strong>SANA AI</strong><small>Personal assistant</small></div><span class="status-pill">ONLINE</span></div>
+        <div class="side-actions"><button id="themeToggle" class="side-action">◐ <span>Switch appearance</span></button><button id="downloadAll" class="side-action">⇩ <span>Export conversations</span></button></div>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar"><div class="topbar-left"><button id="menuToggle" class="icon-button menu-button" aria-label="Toggle sidebar">☰</button><div class="breadcrumb">Workspace <span>/</span> <b>AI Assistant</b></div></div><div class="topbar-right"><div class="model-wrap"><span class="model-indicator"></span><select id="modelSelect" aria-label="AI model"><option value="{{ default_model }}">{{ default_model }}</option><option value="gpt-4.1-mini">gpt-4.1-mini</option><option value="gpt-4.1">gpt-4.1</option><option value="gpt-4o-mini">gpt-4o-mini</option></select><span class="chevron">⌄</span></div><button id="exportCurrent" class="icon-button" title="Download current chat">⇩</button></div></header>
+      <section class="content" id="content">
+        <div class="welcome" id="welcome"><div class="orb-wrap"><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><div class="orb-core">✦</div><div class="orb-spark spark-a">✧</div><div class="orb-spark spark-b">·</div></div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR AI, YOUR WAY <span class="eyebrow-line"></span></div>
+          <h1>Meet your mind's<br><span>new co-pilot.</span></h1><p class="welcome-sub">I'm SANA. Ask me anything, build something brilliant,<br class="desktop-only"> or explore an idea — let's make it happen.</p>
+          <div class="suggestion-grid"><button class="suggestion" data-prompt="Explain Generative AI in simple English with examples."><span class="suggestion-icon purple">✧</span><span><b>Explore AI</b><small>Understand complex ideas</small></span><i>↗</i></button><button class="suggestion" data-prompt="Help me debug this code. Explain the solution step by step."><span class="suggestion-icon blue">⌘</span><span><b>Code with me</b><small>Debug, build and learn</small></span><i>↗</i></button><button class="suggestion" data-prompt="Give me five creative project ideas using Python and machine learning."><span class="suggestion-icon pink">◇</span><span><b>Find inspiration</b><small>Turn ideas into projects</small></span><i>↗</i></button><button class="suggestion" data-prompt="Vanakkam SANA! Explain what you can help me with in Tanglish."><span class="suggestion-icon gold">文</span><span><b>Speak my language</b><small>English, Tamil & Tanglish</small></span><i>↗</i></button></div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+      <footer class="composer-area"><div class="composer" id="composer"><textarea id="messageInput" rows="1" placeholder="Message SANA... Ask anything" aria-label="Message SANA"></textarea><div class="composer-tools"><div class="composer-hints"><button id="voiceInput" class="tool-button" title="Voice input">♩ <span>Voice</span></button><span class="tool-divider"></span><span class="hint-text">SANA can make mistakes. Verify important information.</span></div><div class="send-tools"><button id="voiceOutput" class="tool-button voice-output" title="Toggle read aloud">◖ <span>Read aloud</span></button><button id="sendButton" class="send-button" title="Send message">↑</button></div></div></div><div class="footer-note">POWERED BY GENERATIVE AI <span>•</span> BUILT WITH CURIOSITY</div></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
